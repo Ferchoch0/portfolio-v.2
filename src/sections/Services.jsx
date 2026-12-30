@@ -196,6 +196,17 @@ export default function Services() {
                 <div className="fd-services-content">
                     <header className="fd-services-header">
                         <h2 className="fd-services-title">{t("services.header_title", "Services & Expertise")}</h2>
+                        <div className="fd-services-title-divider" aria-hidden="true">
+                            <svg
+                                className="fd-services-star-icon"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path d="M12 1C12.4 7.4 16.6 11.6 23 12C16.6 12.4 12.4 16.6 12 23C11.6 16.6 7.4 12.4 1 12C7.4 11.6 11.6 7.4 12 1Z" />
+                            </svg>
+                            <span className="fd-services-divider-line" />
+                        </div>
                     </header>
 
                     <div className="fd-services-panels">

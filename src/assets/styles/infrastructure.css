@@ -2,7 +2,7 @@
 .fd-infra { background: var(--rock-color); color: var(--text-color); overflow-x: hidden; width: 100%; }
 
 /* Back */
-.fd-infra--back { position: fixed; top: 30px; left: 30px; z-index: 200; background: rgba(15,15,15,0.6); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); color: var(--text-color); padding: 10px 22px; border-radius: var(--radius-full); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; transition: all 0.3s ease; text-decoration: none; }
+.fd-infra--back { position: fixed; top: 82px; left: 24px; z-index: 200; background: rgba(15,15,15,0.75); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); color: var(--text-color); padding: 10px 22px; border-radius: var(--radius-full); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; transition: all 0.3s ease; text-decoration: none; }
 .fd-infra--back:hover { background: rgba(132,85,239,0.15); border-color: var(--primary-color); transform: translateX(-4px); }
 
 /* ═══ HERO ═══ */
@@ -155,20 +155,26 @@
 
 /* ═══ RESPONSIVE ═══ */
 @media (max-width: 1024px) {
-    .fd-infra--s1-layout, .fd-infra--s4-layout, .fd-infra--s5-layout, .fd-infra--s6-layout { flex-direction: column; gap: 2rem; text-align: center; }
+    .fd-infra--horizontal { height: auto; overflow: visible; }
+    .fd-infra--wrap { display: flex; flex-direction: column; width: 100%; height: auto; }
+    .fd-infra--section { width: 100%; height: auto; min-height: auto; padding: 5rem 6vw; }
+    .fd-infra--s1-layout, .fd-infra--s4-layout, .fd-infra--s5-layout, .fd-infra--s6-layout { flex-direction: column; gap: 2.5rem; text-align: center; }
     .fd-infra--s1-left, .fd-infra--s4-left, .fd-infra--s5-left, .fd-infra--s6-left { flex: none; width: 100%; align-items: center; }
-    .fd-infra--s2-layout { grid-template-columns: 1fr; }
-    .fd-infra--s2-scene { height: 50vh; }
+    .fd-infra--s2-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .fd-infra--s2-text { padding-left: 0; }
+    .fd-infra--s2-scene { height: auto; }
     .fd-infra--s3-grid { grid-template-columns: 1fr; }
     .fd-infra--s3-showcase { min-height: 240px; }
     .fd-infra--orbit { width: 300px; height: 300px; }
     .fd-infra--s5-alerts { align-items: center; }
+    .fd-infra--s5-notif { position: relative; right: auto; bottom: auto; margin-top: 1rem; width: 100%; max-width: 320px; }
     .fd-infra--s6-capabilities { align-items: center; }
 }
 @media (max-width: 600px) {
-    .fd-infra--back { top: 16px; left: 16px; padding: 8px 14px; font-size: 0.8rem; }
+    .fd-infra--back { top: 76px; left: 16px; padding: 8px 14px; font-size: 0.8rem; }
+    .fd-infra--hero { min-height: 100vh; height: auto; padding: 7rem 0 4rem; }
     .fd-infra--hero-heading { font-size: clamp(2.5rem,12vw,4rem); }
-    .fd-infra--section { padding: 0 4vw; }
+    .fd-infra--section { padding: 4rem 5vw; }
     .fd-infra--s3-cards-col { grid-template-columns: 1fr; }
     .fd-infra--s6-agents { flex-direction: column; align-items: center; }
 }

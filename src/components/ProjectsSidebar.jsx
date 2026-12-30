@@ -1,73 +1,82 @@
 import { useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { FaTimes } from 'react-icons/fa';
+import { useTranslation } from 'react-i18next';
 import '@styles/sidebar.css';
 import { useProjects } from '../hooks/useProjects';
 
 export default function ProjectsSidebar({ isOpen, onClose }) {
     const { projects } = useProjects();
-    
-    // Prevent scrolling when sidebar is open
+    const { t } = useTranslation();
+
     useEffect(() => {
+        if (typeof document === 'undefined') return;
         if (isOpen) {
             document.body.style.overflow = 'hidden';
         } else {
             document.body.style.overflow = '';
         }
+
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape' && isOpen) {
+                onClose();
+            }
+        };
+        document.addEventListener('keydown', handleKeyDown);
+
         return () => {
             document.body.style.overflow = '';
+            document.removeEventListener('keydown', handleKeyDown);
         };
-    }, [isOpen]);
+    }, [isOpen, onClose]);
+
+    if (!isOpen) return null;
 
     return (
-        <AnimatePresence>
-            {isOpen && (
-                <>
-                    {/* Overlay */}
-                    <motion.div 
-                        className="fd-sidebar-overlay"
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3 }}
+        <>
+            <div
+                className="fd-sidebar-overlay"
+                onClick={onClose}
+                aria-hidden="true"
+            />
+
+            <aside
+                className="fd-sidebar-drawer"
+                role="dialog"
+                aria-modal="true"
+                aria-label={t('works.allProjectsIndex', 'Índice de proyectos')}
+            >
+                <header className="fd-sidebar-header">
+                    <h2 className="fd-sidebar-title">
+                        {t('works.allProjectsIndex', 'Todos los proyectos')}
+                    </h2>
+                    <button
+                        type="button"
+                        className="fd-sidebar-close"
                         onClick={onClose}
-                    />
-                    
-                    {/* Drawer */}
-                    <motion.div 
-                        className="fd-sidebar-drawer"
-                        initial={{ x: '100%' }}
-                        animate={{ x: 0 }}
-                        exit={{ x: '100%' }}
-                        transition={{ type: "spring", damping: 25, stiffness: 200 }}
+                        aria-label={t('works.close', 'Cerrar')}
                     >
-                        <header className="fd-sidebar-header">
-                            <h2 className="fd-sidebar-title">All Projects Index</h2>
-                            <button className="fd-sidebar-close" onClick={onClose}>
-                                <FaTimes />
-                            </button>
-                        </header>
-                        
-                        <div className="fd-sidebar-content">
-                            <ul className="fd-sidebar-list">
-                                {projects.map((proj, i) => (
-                                    <motion.li 
-                                        key={proj.key}
-                                        initial={{ opacity: 0, x: 20 }}
-                                        animate={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: 0.1 + (i * 0.05) }}
-                                    >
-                                        <a href={`/project/${proj.key}`} className="fd-sidebar-link">
-                                            <span className="fd-sidebar-name">{proj.title}</span>
-                                            <span className="fd-sidebar-year">{proj.year}</span>
-                                        </a>
-                                    </motion.li>
-                                ))}
-                            </ul>
-                        </div>
-                    </motion.div>
-                </>
-            )}
-        </AnimatePresence>
+                        <FaTimes />
+                    </button>
+                </header>
+
+                <div className="fd-sidebar-content">
+                    <ul className="fd-sidebar-list">
+                        {projects.map((proj) => (
+                            <li key={proj.key}>
+                                <Link
+                                    to={`/project/${proj.key}`}
+                                    className="fd-sidebar-link"
+                                    onClick={onClose}
+                                >
+                                    <span className="fd-sidebar-name">{proj.title}</span>
+                                    <span className="fd-sidebar-year">{proj.year}</span>
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </aside>
+        </>
     );
 }

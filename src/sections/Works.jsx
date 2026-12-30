@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -38,7 +39,7 @@ export default function Works({ onOpenProjectsModal }) {
     const activeIndex = useRef(0);
     const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
 
-    useGSAP((context, contextSafe) => {
+    useGSAP(() => {
         // On mobile, skip ALL grid animations and pinning
         if (isMobile) {
             if (gridIntroRef.current) {
@@ -161,23 +162,42 @@ export default function Works({ onOpenProjectsModal }) {
             <div className="fd-works-container" ref={splitLayoutRef}>
                 <header className="fd-works-header">
                     <h2 className="fd-works-title">{t('works.title', 'Selected Works')}</h2>
+                    <div className="fd-works-title-divider">
+                        <svg
+                            className="fd-works-star-icon"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path d="M12 1C12.4 7.4 16.6 11.6 23 12C16.6 12.4 12.4 16.6 12 23C11.6 16.6 7.4 12.4 1 12C7.4 11.6 11.6 7.4 12 1Z" />
+                        </svg>
+                        <span className="fd-works-divider-line" aria-hidden="true" />
+                        <button
+                            type="button"
+                            className="fd-works-view-all"
+                            onClick={onOpenProjectsModal}
+                        >
+                            {t('works.viewAllProjects', 'View all projects')} <FaArrowRight className="link-arrow" />
+                        </button>
+                    </div>
                 </header>
 
                 <div className="fd-works-split">
                     <div className="fd-works-list">
                         {mainProjects.map((project, index) => (
-                            <a 
-                                href={`/project/${project.id}`}
-                                key={project.id} 
+                            <Link
+                                to={`/project/${project.id}`}
+                                key={project.id}
                                 className="fd-works-row"
-                                onMouseEnter={(e) => {
-                                    if(handleMouseEnter) handleMouseEnter(index);
+                                onMouseEnter={() => {
+                                    if (handleMouseEnter) handleMouseEnter(index);
                                 }}
                             >
                                 <span className="fd-works-row-num">0{index + 1}</span>
                                 <h3 className="fd-works-row-title">{t(`works.projects.${project.id}.title`, project.title)}</h3>
                                 <span className="fd-works-row-cat">{t(`works.projects.${project.id}.subtitle`, project.category)}</span>
-                            </a>
+                            </Link>
                         ))}
                     </div>
 
@@ -194,15 +214,6 @@ export default function Works({ onOpenProjectsModal }) {
                             ))}
                         </div>
                     </div>
-                </div>
-
-                <div className="fd-works-footer">
-                    <button 
-                        className="fd-works-view-all" 
-                        onClick={onOpenProjectsModal}
-                    >
-                        {t('works.viewAllProjects', 'View all projects')} <FaArrowRight className="link-arrow" />
-                    </button>
                 </div>
             </div>
         </section>

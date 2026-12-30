@@ -1,0 +1,254 @@
+/* ═══════════════════════════════════════════
+   EXPERIENCE (30%) & PROCESS (70%) SEPARATOR
+   Native Home aesthetic: Dx Ruiga display headers,
+   hairline dividers, light Inter body, zero boxes/numbers/shadows
+   ═══════════════════════════════════════════ */
+.fd-ep {
+  width: 100%;
+  background: linear-gradient(
+    to bottom,
+    #050506 0%,
+    #09090a 50%,
+    var(--rock-color, #0d0d0d) 100%
+  );
+  color: var(--text-color, #f9f9fb);
+  padding: 5.5rem clamp(18px, 2.5vw, 44px);
+  box-sizing: border-box;
+  position: relative;
+  z-index: 12;
+}
+
+.fd-ep--grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3fr 7fr;
+  gap: clamp(2.5rem, 4.5vw, 5.5rem);
+  align-items: start;
+}
+
+/* Editorial Section Headers — matches About / Works / Services */
+.fd-ep--header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.fd-ep--title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--text-color);
+  margin: 0;
+}
+
+/* ── LEFT 30%: EXPERIENCE (Compact downward rows) ── */
+.fd-ep--exp {
+  padding-right: clamp(1.5rem, 2.5vw, 2.5rem);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.fd-ep--exp-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.fd-ep--exp-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.fd-ep--exp-item:first-child {
+  padding-top: 0;
+}
+
+.fd-ep--exp-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.fd-ep--exp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.fd-ep--exp-role {
+  font-family: var(--font-manrope);
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-color);
+  line-height: 1.25;
+}
+
+.fd-ep--exp-period {
+  font-family: var(--font-body);
+  font-size: 0.76rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.fd-ep--exp-item.is-current .fd-ep--exp-period {
+  color: #9b6bff;
+}
+
+.fd-ep--exp-company {
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+/* ── RIGHT 70%: END-TO-END PROCESS CONNECTED BY A THREAD ── */
+.fd-ep--process {
+  display: flex;
+  flex-direction: column;
+}
+
+.fd-ep--thread-wrap {
+  position: relative;
+  padding-top: 0.5rem;
+}
+
+.fd-ep--thread-line {
+  position: absolute;
+  top: 15px;
+  left: 8px;
+  right: 8px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    #9b6bff 0%,
+    rgba(155, 107, 255, 0.45) 55%,
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  transform-origin: left center;
+  z-index: 0;
+}
+
+.fd-ep--steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.fd-ep--step {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.fd-ep--step-marker {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #080809;
+  color: #9b6bff;
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.fd-ep--step-star {
+  width: 14px;
+  height: 14px;
+}
+
+.fd-ep--step:hover .fd-ep--step-marker {
+  transform: scale(1.2) rotate(45deg);
+  color: #cbb5ff;
+}
+
+.fd-ep--step-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.fd-ep--step-title {
+  font-family: var(--font-manrope);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-color);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.fd-ep--step-desc {
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1120px) {
+  .fd-ep--grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .fd-ep--exp {
+    padding-right: 0;
+    padding-bottom: 2.25rem;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+@media (max-width: 768px) {
+  .fd-ep {
+    padding: 4rem 6vw;
+  }
+
+  .fd-ep--thread-line {
+    top: 8px;
+    bottom: 8px;
+    left: 7px;
+    right: auto;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(
+      to bottom,
+      #9b6bff 0%,
+      rgba(155, 107, 255, 0.45) 60%,
+      rgba(255, 255, 255, 0.14) 100%
+    );
+  }
+
+  .fd-ep--steps {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .fd-ep--step {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .fd-ep--step-marker {
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+}

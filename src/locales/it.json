@@ -9,7 +9,12 @@
         "badge_role": "Ingegnere Software & Sviluppatore Creativo",
         "desc_1": "Costruisco prodotti con profondità reale.",
         "desc_2": "Guido un team freelance dove il criterio tecnico <br className=\"fd-hero--br\" /> conta quanto la visione di business.",
-        "utterlyButton": "Visita Utterly",
+        "desc_long_1": "Sviluppo soluzioni tecnologiche solide con un approccio davvero integrale. Costruisco ecosistemi digitali in cui architettura, design ed esperienza utente convergono.",
+        "desc_long_2": "Guido Otterly, un team indipendente in cui l'eccellenza tecnica e la visione strategica di business sono il pilastro per portare ogni prodotto al livello successivo di scalabilità.",
+        "iam": "I am",
+        "roleTitle": "Sviluppatore Full Stack & Tech Lead in Otterly",
+        "shortDesc": "Costruisco ecosistemi digitali in cui architettura, design ed esperienza utente convergono. Guido Otterly con focus su eccellenza tecnica e visione strategica di business.",
+        "otterlyButton": "Visita Otterly",
         "contactButton": "Parliamo",
         "services": {
             "web": "Web",
@@ -22,6 +27,7 @@
     "navbar": {
         "home": "Home",
         "about": "Chi Sono",
+        "services": "Servizi",
         "skills": "Competenze",
         "works": "Progetti",
         "infrastructure": "Infrastruttura",
@@ -39,8 +45,8 @@
         "titleBig": "Sono <span>Delvalle Fernando</span>",
         "quote": "\"Il modo migliore per <span>prevedere</span> il futuro è <span>crearlo</span>.\"",
         "description": "Uno sviluppatore software appassionato di tecnologia e innovazione. Mi piace costruire soluzioni pratiche, efficienti e scalabili, sempre con l'obiettivo di migliorare l'esperienza di chi le usa. Sono motivato dalle nuove sfide, dall'ottimizzazione dei processi e dall'apprendimento continuo, per crescere sia tecnicamente che creativamente.",
-        "title_1": "Utterly & Leadership",
-        "text_1": "Fondatore e Tech Lead di Utterly, il mio team di sviluppo. Sono coinvolto in tutto il ciclo di vita: dalla pianificazione, i colloqui, la documentazione e il design, fino allo sviluppo Full Stack e al deploy in produzione.",
+        "title_1": "Otterly & Leadership",
+        "text_1": "Fondatore e Tech Lead di Otterly, il mio team di sviluppo. Sono coinvolto in tutto il ciclo di vita: dalla pianificazione, i colloqui, la documentazione e il design, fino allo sviluppo Full Stack e al deploy in produzione.",
         "title_2": "Infrastruttura Propria",
         "text_2": "Gestisco e amministro il mio server personale. Questa infrastruttura mi consente di avere ambienti demo agili e di mantenere un flusso di lavoro e comunicazione costante e diretto con il mio team.",
         "title_3": "Visione Integrale",
@@ -53,9 +59,9 @@
     "services": {
         "header_title": "Servizi & Specializzazioni",
         "p1_title": "Ingegneria Frontend",
-        "p1_desc": "Sviluppo di interfacce utente resilienti e interattive con React, Next.js e architettura CSS moderna. Focus su performance, accessibilità (a11y) e implementazione pixel-perfect di design system complessi.",
+        "p1_desc": "Sviluppo di interfacce utente resilienti e interattive con React, Tailwind e architettura CSS moderna. Focus su performance, accessibilità (a11y) e implementazione precisa di design system.",
         "p2_title": "Backend & Architettura",
-        "p2_desc": "Progettazione di microservizi scalabili e API REST/GraphQL robuste. Utilizzo di Node.js, PHP e database relazionali per garantire l'integrità dei dati e una comunicazione fluida tra i servizi.",
+        "p2_desc": "Progettazione di architetture scalabili e API REST robuste. Utilizzo di Node.js, PHP e database relazionali per garantire l'integrità dei dati e una comunicazione fluida tra i servizi.",
         "p3_title": "Sviluppo Creativo",
         "p3_desc": "Collegando design e ingegneria. Con grande esperienza nella creazione di esperienze web immersive utilizzando GSAP, Framer Motion e WebGL per pagine marketing di alto livello.",
         "p4_title": "Desktop & Mobile",
@@ -71,6 +77,8 @@
     },
     "works": {
         "title": "Progetti Selezionati",
+        "allProjectsIndex": "Tutti i progetti",
+        "close": "Chiudi",
         "moreProjects": "Altri Progetti",
         "viewAllProjects": "Vedi tutti i progetti",
         "moreDetails": "Maggiori Dettagli",
@@ -345,6 +353,90 @@
             "submit": "Invia Messaggio",
             "sent": "Messaggio inviato. Ti contatterò a breve."
         }
+    },
+    "infra": {
+        "hero": {
+            "label": "Progetto Personale · DevOps",
+            "heading1": "Ho creato la mia",
+            "heading2": "Infrastruttura",
+            "desc": "Ho progettato e configurato un server dedicato Ubuntu per il mio team di sviluppo in Otterly. API, automazioni, portale interno e demo per i clienti — tutto sotto la mia gestione."
+        },
+        "s1": {
+            "title": "Il Nucleo",
+            "desc": "Ho costruito un ecosistema in cui convivono più servizi. Ho configurato ogni API, collegato tutto con Nginx come reverse proxy ed esposto i servizi tramite Cloudflare Tunnels.",
+            "node": "Backend proprietario",
+            "php": "Servizi integrati",
+            "python": "Automazioni personalizzate",
+            "n8n": "Workflow su misura"
+        },
+        "s2": {
+            "desc": "Ho sviluppato un portale web completo con permessi per ruolo. Da lì il team monitora i servizi, accede ai database e gestisce Nginx in tempo reale.",
+            "f1": "Log in tempo reale",
+            "f2": "Stato dei servizi",
+            "f3": "Gestione Nginx",
+            "f4": "Team online"
+        },
+        "s3": {
+            "title": "Strumenti di Business",
+            "desc": "Oltre allo stack tecnico, ho integrato strumenti di business affinché il team commerciale lavori dallo stesso portale senza software esterni.",
+            "c1_title": "Lead Scraper",
+            "c1_desc": "Scraper collegato a Google Maps per prospezione automatica, salvando i lead nel database con tracciamento.",
+            "c2_title": "Calcolatrice",
+            "c2_desc": "Calcolatrice rapida per creare preventivi in base ai riferimenti del cliente.",
+            "c3_title": "CRM Interno",
+            "c3_desc": "Flusso di stati per ogni prospect: contattato, interessato, cliente o scartato.",
+            "c4_title": "Ruoli e Permessi",
+            "c4_desc": "Permessi granulari: i dev accedono a server e log, le vendite vedono solo CRM e calcolatrice.",
+            "caption": "Marketing & Leads Dashboard"
+        },
+        "s4": {
+            "f1": "Accensione remota configurata da qualsiasi luogo",
+            "f2": "Script di avvio che attivano tutti i servizi automaticamente",
+            "f3_title": "Senza SSH",
+            "f3": "Il team riavvia i servizi e legge i log direttamente dal portale"
+        },
+        "s5": {
+            "title1": "Sincronia",
+            "desc": "Ho collegato il server a Discord tramite bot personalizzati. Ogni deploy, avviso o nuovo lead invia una notifica istantanea per tenere il team allineato.",
+            "a1": "Nuovo prospect salvato",
+            "a2": "Deploy completato",
+            "a3": "Server acceso"
+        },
+        "s6": {
+            "title1": "Supporto",
+            "title2": "Multiagente",
+            "desc": "Ho integrato OpenClaw come livello di intelligenza operativa. Agenti autonomi gestiscono attività tecniche complesse — deploy, diagnosi, migrazioni e manutenzione — controllati da remoto via Telegram.",
+            "c1_title": "Agenti Autonomi",
+            "c1_desc": "Eseguono attività complesse senza supervisione diretta",
+            "c2_title": "Operazioni Tecniche",
+            "c2_desc": "Diagnosi, rollback e hotfix automatizzati",
+            "c3_title": "Controllo via Telegram",
+            "c3_desc": "Accesso remoto immediato ed esecuzione di comandi via chat"
+        }
+    },
+    "expProcess": {
+        "expKicker": "Percorso",
+        "expTitle": "Esperienza",
+        "processKicker": "End-to-End",
+        "processTitle": "Il Mio Processo",
+        "exp": [
+            { "period": "Dic 2025 – Attuale", "role": "Sviluppatore & Supporto IT" },
+            { "period": "2024 – Attuale", "role": "FullStack & Tech Lead" },
+            { "role": "Mentor Tecnico" },
+            { "role": "Stagista di Sviluppo" }
+        ],
+        "process": [
+            { "title": "Analisi", "desc": "Comprensione del problema, obiettivi di business e portata reale." },
+            { "title": "Architettura", "desc": "Definizione di stack, database, flussi e design dell'interfaccia." },
+            { "title": "Sviluppo", "desc": "Sviluppo Full Stack iterativo con rilasci verificabili." },
+            { "title": "Deploy & Infra", "desc": "Messa in produzione, server, sicurezza e monitoraggio attivo." },
+            { "title": "Evoluzione", "desc": "Supporto continuo, ottimizzazione e nuove funzionalità." }
+        ]
+    },
+    "notFound": {
+        "title": "Pagina non trovata",
+        "description": "La pagina che stai cercando non esiste o è stata spostata.",
+        "backHome": "Torna alla home"
     },
     "footer": {
         "connectWithMe": "Connettiamoci",

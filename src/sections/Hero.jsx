@@ -1,91 +1,22 @@
-import React, { memo, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { memo, useRef, useState } from 'react';
+import { gsap } from 'gsap';
+import { useGSAP } from '@gsap/react';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
-import { Sparkle, Linkedin, Github } from 'lucide-react';
-import { QRCodeSVG } from 'qrcode.react';
-import BtnSpace from '@components/BtnSpace';
 import SpacetimeGrid from '@components/SpacetimeGrid';
 import '@styles/hero.css';
 
-/* ── scene layer paths (public/scene/) ── */
-const SCENE_LAYERS = {
-    background: '/scene/background.svg',
-    lake: '/scene/lake.svg',
-    mountain: '/scene/mountain.svg',
-    rock: '/scene/rock.svg',
-    cloud1: '/scene/cloud-1.svg',
-    cloud2: '/scene/cloud-2.svg',
-    cloud3: '/scene/cloud-3.svg',
-};
-
-const IS_MOBILE = typeof window !== 'undefined' && window.innerWidth <= 768;
-
-/* ── Loader ends at 3.2s, so hero entrance starts slightly after ── */
-const LOADER_DURATION = 3.2;
-const BASE_DELAY = LOADER_DURATION + 0.3; // 3.5s
-
-/* ── Staggered entrance config ── */
-const entrance = {
-    video: {
-        initial: { y: -300, opacity: 0 },
-        animate: { y: 0, opacity: 1 },
-        transition: { delay: BASE_DELAY, duration: 1.4, ease: [0.16, 1, 0.3, 1] },
-    },
-    grid: {
-        initial: { opacity: 0 },
-        animate: { opacity: 1 },
-        transition: { delay: BASE_DELAY + 0.2, duration: 1.2, ease: 'easeOut' },
-    },
-    title: {
-        initial: { y: 60, opacity: 0 },
-        animate: { y: 0, opacity: 1 },
-        transition: { delay: BASE_DELAY + 0.4, duration: 1.0, ease: [0.16, 1, 0.3, 1] },
-    },
-    marquee: {
-        initial: { opacity: 0, y: 20 },
-        animate: { opacity: 1, y: 0 },
-        transition: { delay: BASE_DELAY + 0.7, duration: 0.8, ease: 'easeOut' },
-    },
-    left: {
-        initial: { x: -80, opacity: 0 },
-        animate: { x: 0, opacity: 1 },
-        transition: { delay: BASE_DELAY + 0.8, duration: 1.0, ease: [0.16, 1, 0.3, 1] },
-    },
-    center: {
-        initial: { y: 40, opacity: 0 },
-        animate: { y: 0, opacity: 1 },
-        transition: { delay: BASE_DELAY + 0.9, duration: 1.0, ease: [0.16, 1, 0.3, 1] },
-    },
-    right: {
-        initial: { x: 80, opacity: 0 },
-        animate: { x: 0, opacity: 1 },
-        transition: { delay: BASE_DELAY + 0.8, duration: 1.0, ease: [0.16, 1, 0.3, 1] },
-    },
-};
-
-/* ── Mobile: skip delays, quick fade ── */
-const mobileEntrance = {
-    initial: { opacity: 0, y: 15 },
-    animate: { opacity: 1, y: 0 },
-    transition: { delay: 0.6, duration: 0.6, ease: 'easeOut' },
-};
-
+gsap.registerPlugin(ScrollTrigger);
 
 function BlackHole() {
     return (
-        <motion.div
-            initial={IS_MOBILE ? mobileEntrance.initial : entrance.video.initial}
-            animate={IS_MOBILE ? mobileEntrance.animate : entrance.video.animate}
-            transition={IS_MOBILE ? mobileEntrance.transition : entrance.video.transition}
-            className="fd-hero--blackhole-container"
-        >
+        <div className="fd-hero--blackhole-container fd-hero-anim-video">
             <video
                 autoPlay
                 muted
                 loop
                 playsInline
-                preload="auto"
+                preload="metadata"
                 disablePictureInPicture
                 disableRemotePlayback
                 poster="data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs="
@@ -93,175 +24,186 @@ function BlackHole() {
             >
                 <source src="/blackhole.webm" type="video/webm" />
             </video>
-
-            {/* Fundido suave al final del video */}
             <div className="fd-hero--blackhole-overlay" />
-        </motion.div>
+        </div>
     );
 }
 
-
 const HeroScreen = memo(function HeroScreen() {
     const heroRef = useRef(null);
+    const wordmarkRef = useRef(null);
+    const [isWordmarkRising, setIsWordmarkRising] = useState(false);
     const { t } = useTranslation();
 
-    const textFirst = "DELVALLE";
-    const textSecond = "FERNANDO";
+    useGSAP(() => {
+        if (typeof window === 'undefined') return;
+        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        const isMobile = window.innerWidth <= 768;
+        const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        if (isMobile) {
+            tl.from('.fd-hero-anim-wordmark, .fd-hero-anim-identity', {
+                opacity: 0,
+                y: 16,
+                duration: 0.6,
+                stagger: 0.08,
+                clearProps: 'transform,opacity',
+            });
+            return;
+        }
+
+        tl.from('.fd-hero-anim-video', { y: -70, opacity: 0, duration: 0.9, clearProps: 'transform,opacity' }, 0)
+            .from('.fd-hero-anim-grid', { opacity: 0, duration: 0.8, clearProps: 'opacity' }, 0.1)
+            .from('.fd-hero--wordmark-svg', { opacity: 0, duration: 0.9, clearProps: 'opacity' }, 0.15)
+            .from('.fd-hero-anim-identity', { x: -36, opacity: 0, duration: 0.75, clearProps: 'transform,opacity' }, 0.28);
+
+        /* PORTFOLIO rises ABOVE the Navbar (z-index: 1100) as soon as scroll starts
+           and docks pixel-perfectly onto .nav-letta-logo's exact center & width */
+        const wrapEl = wordmarkRef.current;
+        if (!wrapEl) return;
+
+        gsap.set(wrapEl, { yPercent: -50, y: 0, scale: 1 });
+
+        const getTargetMetrics = () => {
+            const navLogo = document.querySelector('.nav-letta-logo');
+            const startCenterY = window.innerHeight * 0.33;
+            if (!navLogo) {
+                return { y: 35 - startCenterY, scale: 0.1 };
+            }
+            const logoRect = navLogo.getBoundingClientRect();
+            const targetCenterY = logoRect.top + logoRect.height / 2;
+            const currentScale = Number(gsap.getProperty(wrapEl, 'scale')) || 1;
+            const unscaledWidth = (wrapEl.getBoundingClientRect().width / currentScale) || window.innerWidth;
+            return {
+                y: targetCenterY - startCenterY,
+                scale: logoRect.width / unscaledWidth,
+            };
+        };
+
+        const syncHandoff = (p) => {
+            const navLogo = document.querySelector('.nav-letta-logo');
+            const docked = p >= 0.99;
+
+            wrapEl.style.zIndex = p > 0.005 ? '1100' : '7';
+            const rising = p > 0.02;
+            wrapEl.classList.toggle('is-rising', rising);
+            setIsWordmarkRising((prev) => (prev === rising ? prev : rising));
+
+            wrapEl.style.opacity = docked ? '0' : '1';
+            wrapEl.style.visibility = docked ? 'hidden' : 'visible';
+            if (navLogo) {
+                navLogo.classList.toggle('is-visible', docked);
+            }
+        };
+
+        const tween = gsap.to(wrapEl, {
+            y: () => getTargetMetrics().y,
+            scale: () => getTargetMetrics().scale,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: heroRef.current,
+                start: 'top top',
+                end: '36% top',
+                scrub: true,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => syncHandoff(self.progress),
+                onRefresh: (self) => syncHandoff(self.progress),
+            },
+        });
+
+        if (tween.scrollTrigger) {
+            syncHandoff(tween.scrollTrigger.progress);
+        }
+    }, { scope: heroRef });
 
     return (
-        <section className="fd-hero--container" ref={heroRef}>
+        <section id="home" className="fd-hero--container" ref={heroRef}>
             {/* ─── SCENE BACKGROUND ─── */}
             <BlackHole />
-            <div className="fd-scene--container">
-            </div>
 
             {/* ─── DARK GRADIENT OVERLAY ─── */}
             <div className="fd-scene--overlay" />
 
             {/* ─── SPACETIME GRID ─── */}
-            <motion.div
-                initial={IS_MOBILE ? undefined : entrance.grid.initial}
-                animate={IS_MOBILE ? undefined : entrance.grid.animate}
-                transition={IS_MOBILE ? undefined : entrance.grid.transition}
-            >
+            <div className="fd-hero-anim-grid">
                 <SpacetimeGrid />
-            </motion.div>
+            </div>
 
-            {/* ─── TEXT ─── */}
-            <motion.div 
-                className="fd-hero--content"
-                initial={IS_MOBILE ? mobileEntrance.initial : entrance.title.initial}
-                animate={IS_MOBILE ? mobileEntrance.animate : entrance.title.animate}
-                transition={IS_MOBILE ? mobileEntrance.transition : entrance.title.transition}
+            {/* ─── FULL-WIDTH MAGAZINE PORTFOLIO WORDMARK (rises over Navbar on scroll) ─── */}
+            <div
+                ref={wordmarkRef}
+                className="fd-hero--wordmark-wrap fd-hero-anim-wordmark"
+                aria-hidden="true"
             >
-                
-                {false && (
-                    <motion.div 
-                        className="fd-hero--top-badges"
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={IS_MOBILE ? mobileEntrance.transition : { delay: BASE_DELAY + 0.5, duration: 1.0, ease: 'easeOut' }}
-                    >
-                        <div className="fd-hero--availability">
-                            <span className="pulse-dot"></span>
-                            {t("hero.badge_freelance", "Available for freelance")}
-                        </div>
-                        <span className="fd-hero--role-tag">{t("hero.badge_role", "Software Engineer & Creative Developer")}</span>
-                    </motion.div>
-                )}
+                <svg
+                    className="fd-hero--wordmark-svg"
+                    viewBox="0 0 1000 275"
+                    preserveAspectRatio="xMidYMid meet"
+                    xmlns="http://www.w3.org/2000/svg"
+                >
+                    <defs>
+                        <linearGradient id="portfolioVioletGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stopColor="#d2bfff" stopOpacity="0.34" />
+                            <stop offset="68%" stopColor="#9466ff" stopOpacity="0.2" />
+                            <stop offset="100%" stopColor="#000000" stopOpacity="0.02" />
+                        </linearGradient>
+                        <linearGradient id="portfolioRisingGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" stopColor="#e2d4ff" stopOpacity="0.95" />
+                            <stop offset="100%" stopColor="#bfa3ff" stopOpacity="0.9" />
+                        </linearGradient>
+                    </defs>
+                    <g transform="translate(0, 258) scale(1, 1.72)">
+                        <text
+                            x="0"
+                            y="0"
+                            textAnchor="start"
+                            textLength="1000"
+                            lengthAdjust="spacingAndGlyphs"
+                            fill={isWordmarkRising ? 'url(#portfolioRisingGrad)' : 'url(#portfolioVioletGrad)'}
+                            className="fd-hero--wordmark-text"
+                        >
+                            PORTFOLIO
+                        </text>
+                    </g>
+                </svg>
+            </div>
 
-                <h1 className="fd-hero--title">
-                    <div className="fd-hero--title-line">
-                        {textFirst.split("").map((char, i) => (
-                            <span key={i} className="fd-hero--char">
-                                {char === " " ? "\u00A0" : char}
-                            </span>
-                        ))}
-                    </div>
-                    <div className="fd-hero--title-line">
-                        {textSecond.split("").map((char, i) => (
-                            <span key={i} className="fd-hero--char">
-                                {char === " " ? "\u00A0" : char}
-                            </span>
-                        ))}
-                    </div>
-                </h1>
-            </motion.div>
-
-            {/* MARQUEE */}
-            <motion.div 
-                className="fd-hero--marquee"
-                initial={IS_MOBILE ? mobileEntrance.initial : entrance.marquee.initial}
-                animate={IS_MOBILE ? mobileEntrance.animate : entrance.marquee.animate}
-                transition={IS_MOBILE ? mobileEntrance.transition : entrance.marquee.transition}
-            >
-                <div className="fd-hero--marquee-track">
-                    {[...Array(2)].map((_, groupIndex) => (
-                        <div className="fd-hero--marquee-group" key={groupIndex}>
-                            {["Web", "Mobile", "Backend", "APIs", "Fullstack", "Enfocado", "Web", "Mobile", "Backend", "APIs", "Fullstack", "Enfocado"].map((item, idx) => (
-                                <React.Fragment key={idx}>
-                                    <div className="fd-hero--marquee-item">
-                                        <span>{item}</span>
-                                    </div>
-                                    <div className="fd-hero--marquee-separator"><Sparkle size={16} strokeWidth={1.5} /></div>
-                                </React.Fragment>
-                            ))}
-                        </div>
-                    ))}
-                </div>
-            </motion.div>
-
-            {/* BOTTOM LAYOUT */}
-            <div className="fd-hero--bottom-layout">
+            {/* ─── MAIN CONTENT: LEFT IDENTITY OVER PORTFOLIO ─── */}
+            <div className="fd-hero--main-layer">
                 <div className="fd-hero--bottom-grid">
-                    {/* Left: QRs — slides in from left */}
-                    <motion.div 
-                        className="fd-hero--qrs"
-                        initial={IS_MOBILE ? mobileEntrance.initial : entrance.left.initial}
-                        animate={IS_MOBILE ? mobileEntrance.animate : entrance.left.animate}
-                        transition={IS_MOBILE ? mobileEntrance.transition : entrance.left.transition}
-                    >
-                        <div className="fd-hero--qr-item">
-                            <QRCodeSVG 
-                                value="https://www.linkedin.com/in/fernando-d-delvalle/" 
-                                size={60} 
-                                bgColor="transparent" 
-                                fgColor="#bfa3ff" 
-                                level="M" 
-                            />
-                            <div className="fd-hero--qr-icon">
-                                <Linkedin size={16} color="#bfa3ff" strokeWidth={2} />
-                            </div>
-                        </div>
-                        <div className="fd-hero--qr-item">
-                            <QRCodeSVG 
-                                value="https://github.com/Ferchoch0" 
-                                size={60} 
-                                bgColor="transparent" 
-                                fgColor="#bfa3ff" 
-                                level="M" 
-                            />
-                            <div className="fd-hero--qr-icon">
-                                <Github size={16} color="#bfa3ff" strokeWidth={2} />
-                            </div>
-                        </div>
-                    </motion.div>
+                    <div className="fd-hero--identity fd-hero-anim-identity">
+                        <span className="fd-hero--eyebrow">{t("hero.iam", "I am")}</span>
+                        <h1 className="fd-hero--name">
+                            Fernando
+                            <br />
+                            Delvalle
+                        </h1>
 
-                    {/* Center: Mage + Text — slides up */}
-                    <motion.div 
-                        className="fd-hero--mage-container"
-                        initial={IS_MOBILE ? mobileEntrance.initial : entrance.center.initial}
-                        animate={IS_MOBILE ? mobileEntrance.animate : entrance.center.animate}
-                        transition={IS_MOBILE ? mobileEntrance.transition : entrance.center.transition}
-                    >
-                        <div className="fd-hero--mage-text">
-                            <p className="fd-desc-text">
-                                Desarrollo soluciones tecnológicas sólidas con un enfoque verdaderamente integral. Construyo ecosistemas digitales donde la arquitectura, el diseño y la experiencia de usuario convergen.
-                            </p>
-                            <p className="fd-desc-text">
-                                Lidero un equipo independiente donde la excelencia técnica y la visión estratégica de negocio son el pilar fundamental para llevar cada producto hacia el siguiente nivel de escalabilidad.
-                            </p>
+                        {/* 4-point star + hairline divider between Name and Title */}
+                        <div className="fd-hero--name-divider" aria-hidden="true">
+                            <svg
+                                className="fd-hero--star-icon"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path d="M12 1C12.4 7.4 16.6 11.6 23 12C16.6 12.4 12.4 16.6 12 23C11.6 16.6 7.4 12.4 1 12C7.4 11.6 11.6 7.4 12 1Z" />
+                            </svg>
+                            <span className="fd-hero--divider-line" />
                         </div>
-                    </motion.div>
 
-                    {/* Right: Buttons — slides in from right */}
-                    <motion.div 
-                        className="fd-hero--side-actions"
-                        initial={IS_MOBILE ? mobileEntrance.initial : entrance.right.initial}
-                        animate={IS_MOBILE ? mobileEntrance.animate : entrance.right.animate}
-                        transition={IS_MOBILE ? mobileEntrance.transition : entrance.right.transition}
-                    >
-                        <BtnSpace 
-                            text={t("hero.utterlyButton", "Utterly")} 
-                            href="https://otter-ly.netlify.app/" 
-                            target="_blank" 
-                            rel="noreferrer" 
-                        />
-                        <BtnSpace 
-                            text={t("hero.contactButton", "Contacto")} 
-                            to="/contact" 
-                        />
-                    </motion.div>
+                        <p className="fd-hero--role-title">
+                            {t("hero.roleTitle", "Desarrollador Full Stack & Tech Lead en Otterly")}
+                        </p>
+                        <p className="fd-hero--short-desc">
+                            {t(
+                                "hero.shortDesc",
+                                "Construyo ecosistemas digitales donde la arquitectura, el diseño y la experiencia de usuario convergen. Lidero Otterly con foco en excelencia técnica y visión estratégica de negocio."
+                            )}
+                        </p>
+                    </div>
                 </div>
             </div>
         </section>

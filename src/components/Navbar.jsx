@@ -1,139 +1,211 @@
-import { useState, useEffect } from 'react';
-import { FaTimes, FaBars, FaChevronDown, FaGithub, FaLinkedin, FaArrowRight, FaTerminal, FaServer } from "react-icons/fa";
+import { useState, useEffect, useRef } from 'react';
+import { FaTimes, FaBars, FaChevronDown, FaGithub, FaLinkedin } from "react-icons/fa";
+import { FiArrowUpRight } from "react-icons/fi";
 import { useTranslation } from "react-i18next";
-import { Link as ScrollLink, animateScroll as scroll } from "react-scroll";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
+import { useLenis } from "lenis/react";
 import '../assets/styles/navbar.css';
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
+    const [showCenterLogo, setShowCenterLogo] = useState(false);
+    const [langOpen, setLangOpen] = useState(false);
     const { t, i18n } = useTranslation();
     const location = useLocation();
+    const lenis = useLenis();
+    const navRef = useRef(null);
+
+    const isHome = location.pathname === '/';
 
     useEffect(() => {
         const handleScroll = () => {
-            setIsScrolled(window.scrollY > 50);
+            const y = window.scrollY;
+            setIsScrolled(y > 50);
+            if (!isHome) {
+                setShowCenterLogo(true);
+            } else if (window.innerWidth <= 768) {
+                setShowCenterLogo(y >= window.innerHeight * 0.18);
+            } else if (y < 4) {
+                setShowCenterLogo(false);
+            }
         };
-        window.addEventListener('scroll', handleScroll);
+
+        handleScroll();
+        window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
+    }, [isHome]);
+
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (navRef.current && !navRef.current.contains(e.target)) {
+                setLangOpen(false);
+            }
+        };
+        const handleKeyDown = (e) => {
+            if (e.key === 'Escape') {
+                setLangOpen(false);
+                setIsOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener('keydown', handleKeyDown);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('keydown', handleKeyDown);
+        };
     }, []);
 
-    const toggleMenu = () => setIsOpen(!isOpen);
-    const closeMenu = () => setIsOpen(false);
+    const closeMenu = () => {
+        setIsOpen(false);
+        setLangOpen(false);
+    };
 
     const changeLanguage = (lang) => {
         i18n.changeLanguage(lang);
+        if (typeof document !== 'undefined') {
+            document.documentElement.lang = lang;
+        }
         closeMenu();
     };
 
-    const handleLogoClick = (e) => {
-        e.preventDefault();
-        // Forzamos la recarga real del navegador para que App.jsx vuelva a montar SmoothLoader
-        const isGithubPages = window.location.pathname.includes('/fern-portfolio/');
-        window.location.href = isGithubPages ? '/fern-portfolio/' : '/';
+    const handleBrandClick = (e) => {
+        closeMenu();
+        if (isHome) {
+            e.preventDefault();
+            if (lenis) lenis.scrollTo(0);
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
     };
 
     return (
-        <nav className={`nav-letta ${isScrolled ? 'scrolled' : 'glass-panel'}`}>
-            <div className='nav-letta-container'>
-                <a href="/" onClick={handleLogoClick} className="nav-letta-logo" style={{ textDecoration: 'none' }}>
-                    <span className="nav-logo-1">{'<'}</span>
-                    <span className="nav-logo-2"> FD </span>
-                    <span className="nav-logo-1">/{'>'}</span>
-                </a>
-                <div className={`nav-letta-center ${isOpen ? 'open' : ''}`}>
+        <nav ref={navRef} className={`nav-letta ${isScrolled ? 'scrolled' : 'glass-panel'}`}>
+            <div className="nav-letta-container">
+                {/* LEFT: Pages Navigation (no numbering) */}
+                <div className={`nav-letta-left ${isOpen ? 'open' : ''}`}>
                     <ul className="nav-letta-links">
                         <li className="nav-letta-item">
-                            <CustomLink to="home" smooth={true} duration={600} offset={-70} onClick={handleLogoClick} closeMenu={closeMenu}>{t("navbar.home", "Home")}</CustomLink>
-                        </li>
-                        
-                        <li className="nav-letta-item has-dropdown">
-                            <span className="nav-dropdown-trigger">
-                                {t("navbar.works", "Proyectos")} <FaChevronDown className="chevron" />
-                            </span>
-                            
-                            <div className="nav-letta-dropdown">
-                                <ScrollLink to="works" smooth={true} duration={600} offset={-70} onClick={closeMenu} className="dropdown-panel-item">
-                                    <div className="dp-item-icon"><FaTerminal /></div>
-                                    <div className="dp-item-text">
-                                        <h4>{t("navbar.dropdown.projects_title", "Proyectos")}</h4>
-                                        <p>{t("navbar.dropdown.projects_desc", "Explora mis proyectos seleccionados")}</p>
-                                    </div>
-                                    <FaArrowRight className="dp-item-arrow" />
-                                </ScrollLink>
-                                <a href="/infrastructure" target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="dropdown-panel-item" style={{textDecoration: 'none'}}>
-                                    <div className="dp-item-icon"><FaServer /></div>
-                                    <div className="dp-item-text">
-                                        <h4>{t("navbar.dropdown.infrastructure_title", "Infraestructura")}</h4>
-                                        <p>{t("navbar.dropdown.infrastructure_desc", "Servidor propio y portal de equipo")}</p>
-                                    </div>
-                                    <FaArrowRight className="dp-item-arrow" />
-                                </a>
-                            </div>
-                        </li>
-
-                        <li className="nav-letta-item">
-                            <CustomLink to="about" closeMenu={closeMenu}>{t("navbar.about", "About")}</CustomLink>
+                            <Link
+                                to="/"
+                                onClick={handleBrandClick}
+                                className={`nav-page-link ${isHome ? 'active' : ''}`}
+                            >
+                                {t("navbar.home", "Inicio")}
+                            </Link>
                         </li>
                         <li className="nav-letta-item">
-                            <CustomLink to="skills" closeMenu={closeMenu}>{t("navbar.skills", "Skills")}</CustomLink>
+                            <Link
+                                to="/infrastructure"
+                                onClick={closeMenu}
+                                className={`nav-page-link ${location.pathname === '/infrastructure' ? 'active' : ''}`}
+                            >
+                                {t("navbar.infrastructure", "Infraestructura")}
+                            </Link>
+                        </li>
+                        <li className="nav-letta-item">
+                            <Link
+                                to="/contact"
+                                onClick={closeMenu}
+                                className={`nav-page-link ${location.pathname === '/contact' ? 'active' : ''}`}
+                            >
+                                {t("navbar.contact", "Contacto")}
+                            </Link>
                         </li>
                     </ul>
+
+                    {/* Mobile-only socials, Otterly & CV inside drawer */}
+                    <div className="nav-letta-mobile-actions">
+                        <div className="nav-mobile-socials">
+                            <a href="https://github.com/Ferchoch0" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+                                <FaGithub /> GitHub
+                            </a>
+                            <a href="https://www.linkedin.com/in/fernando-d-delvalle/" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+                                <FaLinkedin /> LinkedIn
+                            </a>
+                            <a href="https://otter-ly.netlify.app/" target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+                                Otterly <FiArrowUpRight />
+                            </a>
+                        </div>
+                        <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" onClick={closeMenu} className="btn-letta solid">
+                            {t("navbar.resume", "Currículum")}
+                        </a>
+                    </div>
                 </div>
 
+                {/* CENTER: PORTFOLIO Logo rising from Hero */}
+                <div className="nav-letta-brand-wrap">
+                    <Link
+                        to="/"
+                        onClick={handleBrandClick}
+                        className={`nav-letta-logo ${showCenterLogo ? 'is-visible' : ''}`}
+                        aria-label="Fernando Delvalle - Portfolio"
+                    >
+                        PORTFOLIO
+                    </Link>
+                </div>
+
+                {/* RIGHT: Socials, Borderless Language, Full-Height Resume */}
                 <div className="nav-letta-actions">
-                    <a href="https://github.com/Ferchoch0" target="_blank" rel="noreferrer" className="action-link-icon">
-                        <FaGithub /> <span className="action-link-text">GitHub</span>
+                    <a
+                        href="https://github.com/Ferchoch0"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="action-link-icon"
+                        aria-label="GitHub"
+                    >
+                        <FaGithub />
+                        <span className="action-link-text">GitHub</span>
                     </a>
-                    <a href="https://www.linkedin.com/in/fernando-d-delvalle/" target="_blank" rel="noreferrer" className="action-link-icon">
-                        <FaLinkedin /> <span className="action-link-text">LinkedIn</span>
+                    <a
+                        href="https://www.linkedin.com/in/fernando-d-delvalle/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="action-link-icon"
+                        aria-label="LinkedIn"
+                    >
+                        <FaLinkedin />
+                        <span className="action-link-text">LinkedIn</span>
                     </a>
-                    
-                    <div className="nav-letta-item has-dropdown nav-lang-letta">
-                        <span className="nav-dropdown-trigger">
-                            {i18n.language.toUpperCase()} <FaChevronDown className="chevron" />
-                        </span>
-                        
+
+                    <div className={`nav-lang-wrap ${langOpen ? 'dropdown-open' : ''}`}>
+                        <button
+                            type="button"
+                            className="nav-dropdown-trigger"
+                            onClick={() => setLangOpen((prev) => !prev)}
+                            aria-expanded={langOpen}
+                            aria-label="Cambiar idioma"
+                        >
+                            {i18n.language.slice(0, 2).toUpperCase()} <FaChevronDown className="chevron" />
+                        </button>
+
                         <div className="nav-letta-dropdown lang-dropdown">
-                            <div onClick={() => changeLanguage('es')} className="dropdown-panel-item">
-                                <div className="dp-item-text"><h4>ES - Español</h4></div>
-                            </div>
-                            <div onClick={() => changeLanguage('en')} className="dropdown-panel-item">
-                                <div className="dp-item-text"><h4>EN - English</h4></div>
-                            </div>
-                            <div onClick={() => changeLanguage('it')} className="dropdown-panel-item">
-                                <div className="dp-item-text"><h4>IT - Italiano</h4></div>
-                            </div>
+                            <button type="button" onClick={() => changeLanguage('es')} className="dropdown-panel-item">
+                                ES · Español
+                            </button>
+                            <button type="button" onClick={() => changeLanguage('en')} className="dropdown-panel-item">
+                                EN · English
+                            </button>
+                            <button type="button" onClick={() => changeLanguage('it')} className="dropdown-panel-item">
+                                IT · Italiano
+                            </button>
                         </div>
                     </div>
 
-                    <a href="mailto:delvalle.fernando.dddaniel@gmail.com" className="btn-letta outline">{t("navbar.contact", "Contact")}</a>
-                    <a href="/cv.pdf" target="_blank" rel="noreferrer" className="btn-letta solid">{t("navbar.resume", "Resume")}</a>
+                    <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" className="btn-letta solid">
+                        {t("navbar.resume", "Currículum")}
+                    </a>
 
-                    <div className="menu-toggle" onClick={toggleMenu}>
+                    <button
+                        type="button"
+                        className="menu-toggle"
+                        onClick={() => setIsOpen((prev) => !prev)}
+                        aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+                        aria-expanded={isOpen}
+                    >
                         {isOpen ? <FaTimes /> : <FaBars />}
-                    </div>
+                    </button>
                 </div>
             </div>
         </nav>
-    );
-}
-
-function CustomLink({ to, children, closeMenu, ...props }) {
-    return (
-        <ScrollLink
-            to={to}
-            smooth={true}
-            duration={600}
-            offset={-70}
-            spy={true}
-            activeClass="active"
-            onClick={closeMenu}
-            className="letta-scroll-link"
-            {...props}
-        >
-            {children}
-        </ScrollLink>
     );
 }

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { FaArrowRight } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
 import '@styles/works-mobile.css';
@@ -20,9 +21,9 @@ export default function WorksMobile({ onOpenProjectsModal }) {
 
             <div className="fd-works-m--list">
                 {mainProjects.map((project, index) => (
-                    <a 
-                        href={`/project/${project.id}`} 
-                        key={project.id} 
+                    <Link
+                        to={`/project/${project.id}`}
+                        key={project.id}
                         className="fd-works-m--card"
                     >
                         <div className="fd-works-m--img-wrap">
@@ -38,7 +39,7 @@ export default function WorksMobile({ onOpenProjectsModal }) {
                             <h3 className="fd-works-m--card-title">{t(`works.projects.${project.id}.title`, project.title)}</h3>
                             <span className="fd-works-m--cat">{t(`works.projects.${project.id}.subtitle`, project.category)}</span>
                         </div>
-                    </a>
+                    </Link>
                 ))}
             </div>
 

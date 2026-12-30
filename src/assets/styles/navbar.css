@@ -1,222 +1,137 @@
 /* ===========================
-   NAVBAR LETTA REDESIGN
+   NAVBAR — FULL-HEIGHT EDGE STYLE
+   No internal dividers, no contained inner buttons,
+   full-height flush Resume CTA & borderless language trigger
 =========================== */
 .nav-letta {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  height: 64px;
+  height: 70px;
   z-index: 1000;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08); /* Ghost border style */
-  font-family: var(--font-body); 
-  color: var(--text-muted); 
-  transition: background-color 0.3s ease;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-family: var(--font-body);
+  color: var(--text-muted);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .nav-letta.scrolled {
-  background-color: #000000;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  background-color: rgba(8, 8, 10, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .nav-letta-container {
-  display: flex;
-  height: 100%;
-  max-width: 100%;
-  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
+  height: 100%;
+  width: 100%;
+  padding-left: clamp(18px, 2.5vw, 40px);
+  padding-right: 0;
+  box-sizing: border-box;
 }
 
-/* LOGO */
-.nav-letta-logo {
+/* LEFT: PAGE LINKS (flat, full-height hover zones) */
+.nav-letta-left {
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   height: 100%;
-  padding: 0 1.5rem;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--text-color);
-  font-size: 1.15rem;
-  font-family: var(--font-display);
-  user-select: none;
-  min-width: max-content;
-}
-
-.nav-letta-logo .nav-logo-1 { font-family: var(--font-ruiga); color: var(--primary-color); }
-.nav-letta-logo .nav-logo-2 { font-family: var(--font-ruiga); font-weight: 800; margin: 0 6px; }
-
-/* LINKS CENTER */
-.nav-letta-center {
-  flex: 1;
-  height: 100%;
-  display: flex;
-  align-items: center;
 }
 
 .nav-letta-links {
   display: flex;
+  align-items: center;
   height: 100%;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .nav-letta-item {
-  position: relative;
-  height: 100%;
   display: flex;
   align-items: center;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
+  height: 100%;
 }
 
-.nav-letta-item:hover {
-  background: rgba(255, 255, 255, 0.03);
-  color: var(--text-color);
-}
-
-.letta-scroll-link, .nav-dropdown-trigger {
-  padding: 0 1.5rem;
+.nav-page-link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 1.2rem;
+  font-family: var(--font-manrope);
   font-size: 0.9rem;
   font-weight: 500;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  height: 100%;
-  text-decoration: none;
-  color: inherit;
-  cursor: pointer;
-  font-family: var(--font-manrope);
-}
-
-.nav-dropdown-trigger .chevron {
-  font-size: 0.7rem;
-  transition: transform 0.3s ease;
-}
-
-.nav-letta-item:hover .chevron {
-  transform: rotate(180deg);
-}
-
-/* DROPDOWN MENU */
-.nav-letta-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  width: 320px;
-  background: var(--surface-container-high);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-top: none;
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-5px);
-  transition: all 0.2s ease;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-  display: flex;
-  flex-direction: column;
-}
-
-/* Modifier para el selector de lenguaje ya que es más angosto */
-.nav-letta-dropdown.lang-dropdown {
-  width: 150px;
-}
-
-.has-dropdown:hover .nav-letta-dropdown {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
-}
-
-.dropdown-panel-item {
-  display: flex;
-  align-items: flex-start;
-  padding: 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  text-decoration: none;
   color: var(--text-muted);
-  background: transparent;
-  border-radius: 0;
-  border-left: none;
-  border-right: none;
-  border-top: none;
-  transition: all 0.2s ease;
-  gap: 1rem;
-  cursor: pointer;
-  text-align: left;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.dropdown-panel-item:last-child {
-  border-bottom: none;
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
-}
-
-.dropdown-panel-item:hover {
+.nav-page-link:hover,
+.nav-page-link.active {
   background: rgba(255, 255, 255, 0.03);
   color: var(--text-color);
 }
 
-.dp-item-icon {
-  margin-top: 0.15rem;
-  color: var(--text-color);
-  font-size: 1rem;
+/* CENTER: PORTFOLIO LOGO */
+.nav-letta-brand-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
 }
 
-.dp-item-text {
-  flex: 1;
-}
-
-.dp-item-text h4 {
-  margin: 0 0 0.25rem 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-color);
-  font-family: var(--font-inter);
-}
-
-.dp-item-text p {
-  margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.4;
-  color: var(--text-inverted-muted);
-}
-
-.dp-item-arrow {
-  margin-top: 0.25rem;
-  font-size: 0.8rem;
+.nav-letta-logo {
+  font-family: var(--font-condensed);
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(226, 212, 255, 0.95);
+  user-select: none;
   opacity: 0;
-  transform: translateX(-5px);
-  transition: all 0.2s ease;
-  color: var(--text-color);
+  pointer-events: none;
+  transition: opacity 0.12s ease, color 0.2s ease;
 }
 
-.dropdown-panel-item:hover .dp-item-arrow {
+.nav-letta-logo.is-visible {
   opacity: 1;
-  transform: translateX(0);
+  pointer-events: auto;
 }
 
-/* RIGHT ACTIONS */
+.nav-letta-logo:hover {
+  color: #ffffff;
+}
+
+/* RIGHT: FULL-HEIGHT FLAT ACTIONS + FLUSH FULL-HEIGHT RESUME */
 .nav-letta-actions {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   height: 100%;
-  flex-shrink: 0;
 }
 
 .action-link-icon {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   height: 100%;
-  padding: 0 1.25rem;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0 1.15rem;
   color: var(--text-muted);
   text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
   font-family: var(--font-manrope);
-  transition: all 0.2s ease;
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.action-link-icon svg {
+  font-size: 1rem;
 }
 
 .action-link-icon:hover {
@@ -224,96 +139,181 @@
   color: var(--text-color);
 }
 
-.nav-lang-letta {
-  height: 100%;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--text-muted);
-}
-
-.btn-letta {
-  height: 100%;
+/* BORDERLESS LANGUAGE DROPDOWN */
+.nav-lang-wrap {
+  position: relative;
   display: flex;
   align-items: center;
-  padding: 0 1.5rem;
+  height: 100%;
+}
+
+.nav-dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 100%;
+  padding: 0 1.15rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-manrope);
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-dropdown-trigger:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-color);
+}
+
+.nav-dropdown-trigger .chevron {
+  font-size: 0.65rem;
+  transition: transform 0.25s ease;
+}
+
+.nav-lang-wrap.dropdown-open .chevron {
+  transform: rotate(180deg);
+}
+
+.nav-letta-dropdown.lang-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 150px;
+  background: #141418;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: none;
+  border-radius: 0 0 4px 4px;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.nav-lang-wrap.dropdown-open .nav-letta-dropdown.lang-dropdown {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown-panel-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-manrope);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dropdown-panel-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+/* RESUME — 100% full-height solid bar, not a contained button */
+.btn-letta.solid {
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.85rem;
+  border-radius: 0;
+  border: none;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  color: #ffffff;
   font-family: var(--font-manrope);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.2s ease;
-  cursor: pointer;
-}
-
-.btn-letta.outline {
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
-  color: var(--text-color);
-  background: transparent;
-}
-
-.btn-letta.outline:hover {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.btn-letta.solid {
-  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-  color: #fff;
+  transition: filter 0.2s ease, opacity 0.2s ease;
 }
 
 .btn-letta.solid:hover {
-  opacity: 0.9;
   filter: brightness(1.1);
 }
 
-/* MOBILE RESPONSIVE */
+/* MOBILE */
+.nav-letta-mobile-actions {
+  display: none;
+}
+
 .menu-toggle {
   display: none;
   font-size: 1.2rem;
   color: var(--text-muted);
+  background: transparent;
+  border: none;
   cursor: pointer;
-  padding: 0 1.5rem;
+  padding: 0 1.25rem;
   height: 100%;
   align-items: center;
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
   transition: color 0.2s ease;
 }
 
 .menu-toggle:hover {
-  color: var(--text-color);
+  color: #ffffff;
 }
 
-@media (max-width: 1024px) {
-  .nav-letta-actions .action-link-text {
+@media (max-width: 1100px) {
+  .action-link-text {
     display: none;
   }
 }
 
 @media (max-width: 860px) {
+  .nav-letta {
+    height: 64px;
+  }
+
   .nav-letta-container {
-    justify-content: space-between;
-  }
-  
-  .menu-toggle {
     display: flex;
+    justify-content: space-between;
+    padding-left: 1.25rem;
   }
-  
-  .nav-letta-center {
+
+  .nav-letta-brand-wrap {
+    order: 1;
+  }
+
+  .nav-letta-actions {
+    order: 2;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .nav-letta-left {
     position: absolute;
     top: 64px;
     left: 0;
     width: 100%;
     height: auto;
-    background: var(--bg-color);
+    background: rgba(12, 12, 16, 0.98);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     flex-direction: column;
     align-items: stretch;
-    border-bottom: 1px solid rgba(255,255,255,0.08);
-    transform: translateY(-100%);
+    padding: 1.25rem 1.5rem 1.5rem;
+    box-sizing: border-box;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transform: translateY(-16px);
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease;
-    z-index: -1;
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
   }
-  
-  .nav-letta-center.open {
+
+  .nav-letta-left.open {
     transform: translateY(0);
     opacity: 1;
     visibility: visible;
@@ -321,50 +321,54 @@
 
   .nav-letta-links {
     flex-direction: column;
-    height: auto;
-  }
-  
-  .nav-letta-item {
-    border-right: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    height: auto;
-    flex-direction: column;
     align-items: stretch;
+    height: auto;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
   }
-  
-  .letta-scroll-link, .nav-dropdown-trigger {
-    padding: 1.25rem 1.5rem;
-    width: 100%;
+
+  .nav-letta-item {
+    height: auto;
   }
-  
-  .nav-letta-dropdown {
-    position: relative;
-    top: 0;
-    width: 100%;
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    box-shadow: none;
-    border: none;
-    border-top: 1px solid rgba(255,255,255,0.05);
-    background: var(--surface-container-high);
-    display: none;
+
+  .nav-page-link {
+    height: auto;
+    padding: 0.75rem 0;
+    font-size: 1.02rem;
   }
-  
-  .has-dropdown:hover .nav-letta-dropdown {
+
+  .nav-letta-mobile-actions {
     display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  .btn-letta.solid {
+  .nav-letta-mobile-actions .btn-letta.solid {
+    height: auto;
+    padding: 0.8rem 1.25rem;
+    border-radius: 4px;
+  }
+
+  .nav-mobile-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+  }
+
+  .nav-mobile-socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-family: var(--font-manrope);
+  }
+
+  .nav-letta-actions .btn-letta.solid,
+  .nav-letta-actions .action-link-icon {
     display: none;
-  }
-}
-
-@media (max-width: 480px) {
-  .btn-letta.outline {
-    display:none;
-  }
-  .action-link-icon {
-    display:none;
   }
 }

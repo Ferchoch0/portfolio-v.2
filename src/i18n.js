@@ -9,11 +9,18 @@ i18n.use(initReactI18next).init({
   resources: {
     en: { translation: en },
     es: { translation: es },
-    it: { translation: it }
+    it: { translation: it },
   },
-  lng: "es", // idioma por defecto
+  lng: "es",
   fallbackLng: "en",
-  interpolation: { escapeValue: false }
+  interpolation: { escapeValue: false },
 });
+
+if (typeof document !== "undefined") {
+  document.documentElement.lang = i18n.language;
+  i18n.on("languageChanged", (lng) => {
+    document.documentElement.lang = lng;
+  });
+}
 
 export default i18n;

@@ -56,15 +56,21 @@
 
 /* Interactive States: HOVER */
 .custom-cursor-ring.hovered {
-    opacity: 0.15;
-    border-color: rgba(132, 85, 239, 0.2);
-    box-shadow: none;
+    width: 36px;
+    height: 36px;
+    top: -18px;
+    left: -18px;
+    opacity: 0.75;
+    background: rgba(132, 85, 239, 0.14);
+    border-color: rgba(132, 85, 239, 0.85);
+    box-shadow: 0 0 12px rgba(132, 85, 239, 0.45);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }
 
 .custom-cursor-core.hovered {
-    opacity: 0; /* Simulates blackhole consuming the core */
+    opacity: 0.9;
+    transform: scale(0.75);
 }
 
 /* Interactive States: CLICKED */

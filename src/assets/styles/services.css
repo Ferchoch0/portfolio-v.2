@@ -96,8 +96,6 @@
 
 .fd-services-header {
     margin-bottom: 2rem;
-    padding-bottom: 2rem;
-    border-bottom: 1px solid rgba(128, 128, 128, 0.2);
     text-align: left;
     width: 100%;
 }
@@ -110,6 +108,32 @@
     margin: 0;
     text-transform: uppercase;
     text-align: left;
+}
+
+.fd-services-title-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    margin-top: 1.15rem;
+}
+
+.fd-services-star-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--primary-color, #8455ef);
+    flex-shrink: 0;
+}
+
+.fd-services-divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        rgba(132, 85, 239, 0.7) 0%,
+        rgba(26, 28, 29, 0.16) 75%,
+        transparent 100%
+    );
 }
 
 /* Container for all service panels (stacked absolutely) */
